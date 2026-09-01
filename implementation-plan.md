@@ -75,15 +75,18 @@ VueUse                   — composables: useLocalStorage, useDebounce
 ```
 Laravel 11               — core framework
 Laravel Sanctum          — API auth (SPA mode)
-Laravel Horizon          — queue monitoring (PDF generation)
-Laravel Scout            — search clients/products
+Laravel Horizon          — queue monitoring (PDF generation) คือ แพ็กเกจสำหรับเฟรมเวิร์ก Laravel ที่ช่วยจัดการและตรวจสอบระบบคิว (Queue) ที่ทำงานเบื้องหลัง (Background Jobs)
+
+Laravel Scout            — search clients/products คือแพ็กเกจเสริมแบบ Driver-based จาก Laravel ที่ช่วยเพิ่มระบบค้นหาข้อความแบบเต็มรูปแบบ (Full-Text Search) ให้กับ Eloquent Model ได้อย่างง่ายดาย
 ```
 
 ### PDF Engine
 
 ```
-Browsershot (spatie/browsershot) — HTML → PDF via Puppeteer
-Puppeteer (Node.js)      — headless Chrome สำหรับ render
+Browsershot (spatie/browsershot) — HTML → PDF via Puppeteer คือแพ็กเกจ PHP ยอดนิยมจาก Spatie ที่ใช้แปลงหน้าเว็บไซต์หรือโค้ด HTML ให้กลายเป็นไฟล์รูปภาพ (PNG/JPG) หรือไฟล์ PDF โดยทำงานเบื้องหลังผ่าน Puppeteer เพื่อควบคุม Google Chrome แบบ Headless (ไม่มีหน้าจอแสดงผล)
+
+Puppeteer (Node.js)      — headless Chrome สำหรับ render คือ ไลบรารี Node.js ที่สร้างโดยทีมงาน Google Chrome สำหรับใช้ควบคุมเว็บเบราว์เซอร์อย่าง Chrome, Chromium หรือ Firefox ผ่านชุดคำสั่งอัตโนมัติ (API) โดยทั่วไปจะทำงานในโหมด Headless (เบราว์เซอร์แบบไม่มีหน้าจอแสดงผล) ทำให้ทำงานเบื้องหลังได้อย่าง
+
 Cloudflare R2            — PDF storage (ไม่ generate ซ้ำถ้าไม่มีการแก้ไข)
 ```
 
