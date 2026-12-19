@@ -27,20 +27,20 @@ class InvoicePdfService
             ->format('A4')
             ->showBackground();
 
-        if (env('BROWSERSHOT_NODE_BINARY')) {
-            $browsershot->setNodeBinary(env('BROWSERSHOT_NODE_BINARY'));
+        if (config('services.browsershot.node_binary')) {
+            $browsershot->setNodeBinary(config('services.browsershot.node_binary'));
         } elseif (config('app.env') === 'production') {
             $browsershot->setNodeBinary('/usr/local/bin/node');
         }
 
-        if (env('BROWSERSHOT_NPM_BINARY')) {
-            $browsershot->setNpmBinary(env('BROWSERSHOT_NPM_BINARY'));
+        if (config('services.browsershot.npm_binary')) {
+            $browsershot->setNpmBinary(config('services.browsershot.npm_binary'));
         } elseif (config('app.env') === 'production') {
             $browsershot->setNpmBinary('/usr/local/bin/npm');
         }
         
-        if (env('BROWSERSHOT_CHROME_BINARY')) {
-            $browsershot->setChromePath(env('BROWSERSHOT_CHROME_BINARY'));
+        if (config('services.browsershot.chrome_binary')) {
+            $browsershot->setChromePath(config('services.browsershot.chrome_binary'));
         }
 
         $pdf = $browsershot->pdf();

@@ -27,7 +27,7 @@ class InvoiceController extends Controller
         $company = auth()->user()->companies()->first();
         $year = now()->year;
         $prefix = $company->invoice_prefix ?? 'INV';
-        $nextNumber = str_pad($company->invoice_next_number ?? 1, 4, '0', STR_PAD_LEFT);
+        $nextNumber = str_pad((string) ($company->invoice_next_number ?? 1), 4, '0', STR_PAD_LEFT);
 
         return response()->json(['invoice_number' => "{$prefix}-{$year}-{$nextNumber}"]);
     }
@@ -46,7 +46,7 @@ class InvoiceController extends Controller
         $cacheKey = "invoice_list.{$company->id}." . md5(json_encode(array_merge($filters, ['page' => $page])));
 
         [$invoices, $clients] = Cache::tags(["company_invoices.{$company->id}"])
-            ->remember($cacheKey, 60, function () use ($company, $request, $filters) {
+            ->remember($cacheKey, 60, function () use ($company, $filters) {
                 $query = Invoice::where('company_id', $company->id)->with('client');
 
                 if (!empty($filters['status'])) {
@@ -94,7 +94,7 @@ class InvoiceController extends Controller
         // Generate default invoice number
         $year = now()->year;
         $prefix = $company->invoice_prefix ?? 'INV';
-        $nextNumber = str_pad($company->invoice_next_number ?? 1, 4, '0', STR_PAD_LEFT);
+        $nextNumber = str_pad((string) ($company->invoice_next_number ?? 1), 4, '0', STR_PAD_LEFT);
         $defaultInvoiceNumber = "{$prefix}-{$year}-{$nextNumber}";
 
         return Inertia::render('Invoices/Create', [
@@ -237,7 +237,7 @@ class InvoiceController extends Controller
             // Generate next invoice number
             $year = now()->year;
             $prefix = $company->invoice_prefix ?? 'INV';
-            $nextNumber = str_pad($company->invoice_next_number ?? 1, 4, '0', STR_PAD_LEFT);
+            $nextNumber = str_pad((string) ($company->invoice_next_number ?? 1), 4, '0', STR_PAD_LEFT);
             $newInvoiceNumber = "{$prefix}-{$year}-{$nextNumber}";
 
             $newInvoice = $invoice->replicate();
@@ -245,7 +245,7 @@ class InvoiceController extends Controller
             $newInvoice->status = 'draft';
             $newInvoice->issue_date = now();
             
-            if ($invoice->due_date && $invoice->issue_date) {
+            if ($invoice->due_date) {
                 $days = $invoice->issue_date->diffInDays($invoice->due_date);
                 $newInvoice->due_date = now()->addDays($days);
             }

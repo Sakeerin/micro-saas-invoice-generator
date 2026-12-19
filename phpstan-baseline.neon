@@ -1,0 +1,361 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method App\\Console\\Commands\\CheckOverdueInvoices\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Console/Commands/CheckOverdueInvoices.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Api\\DbdController\:\:lookup\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Api/DbdController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\SocialiteController\:\:callback\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/SocialiteController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Auth\\SocialiteController\:\:redirect\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/Auth/SocialiteController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BillingController\:\:cancel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BillingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BillingController\:\:upgrade\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/BillingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ClientController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ClientController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CompanyController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CompanyController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\CompanyController\:\:wizard\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/CompanyController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\DemoController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/DemoController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:duplicate\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:markAsPaid\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:sendByEmail\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:share\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:showPublic\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\InvoiceController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/InvoiceController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PdfController\:\:download\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PdfController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PdfController\:\:preview\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PdfController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PdfController\:\:previewDraft\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PdfController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\PdfController\:\:previewPublic\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/PdfController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:create\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:destroy\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:edit\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:index\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:store\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ProductController\:\:update\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:deleteAccount\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updateAccount\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updateCompany\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updateInvoice\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingsController\:\:updatePassword\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/SettingsController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\TrackingController\:\:pixel\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/TrackingController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WebhookController\:\:handleExpiring\(\) has parameter \$event with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/WebhookController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WebhookController\:\:handleRenewed\(\) has parameter \$event with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Http/Controllers/WebhookController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\WebhookController\:\:omise\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Controllers/WebhookController.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\SubscriptionMiddleware\:\:handle\(\) has no return type specified\.$#'
+			identifier: missingType.return
+			count: 1
+			path: app/Http/Middleware/SubscriptionMiddleware.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:buildContext\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:buildPriceMemory\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:buildPrompt\(\) has parameter \$context with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:buildPrompt\(\) has parameter \$currentItems with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:normalizeItem\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:parseResponse\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:suggestLineItems\(\) has parameter \$currentItems with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\AiAutofillService\:\:suggestLineItems\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/AiAutofillService.php
+
+		-
+			message: '#^Method App\\Services\\DbtLookupService\:\:formatResponse\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DbtLookupService.php
+
+		-
+			message: '#^Method App\\Services\\DbtLookupService\:\:formatResponse\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DbtLookupService.php
+
+		-
+			message: '#^Method App\\Services\\DbtLookupService\:\:lookup\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/DbtLookupService.php
+
+		-
+			message: '#^Property App\\Services\\DbtLookupService\:\:\$apiKey has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Services/DbtLookupService.php
+
+		-
+			message: '#^Property App\\Services\\DbtLookupService\:\:\$apiUrl has no type specified\.$#'
+			identifier: missingType.property
+			count: 1
+			path: app/Services/DbtLookupService.php
+
+		-
+			message: '#^Method App\\Services\\OmiseService\:\:cancelSubscription\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/OmiseService.php
+
+		-
+			message: '#^Method App\\Services\\OmiseService\:\:createCustomer\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/OmiseService.php
+
+		-
+			message: '#^Method App\\Services\\OmiseService\:\:createSubscription\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/OmiseService.php
+
+		-
+			message: '#^Method App\\Services\\TaxCalculationInput\:\:__construct\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/TaxCalculationInput.php
+
+		-
+			message: '#^Method App\\Services\\TaxResult\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: app/Services/TaxResult.php

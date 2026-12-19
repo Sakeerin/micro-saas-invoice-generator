@@ -12,6 +12,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 
 class Company extends Model implements HasMedia
 {
+    /** @use HasFactory<\Database\Factories\CompanyFactory> */
     use HasFactory, HasUuids, InteractsWithMedia;
 
     protected $fillable = [
@@ -34,16 +35,19 @@ class Company extends Model implements HasMedia
         'default_currency',
     ];
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return HasMany<Client, $this> */
     public function clients(): HasMany
     {
         return $this->hasMany(Client::class);
     }
 
+    /** @return HasMany<Product, $this> */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);

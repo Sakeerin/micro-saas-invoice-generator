@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Client extends Model
 {
+    /** @use HasFactory<\Database\Factories\ClientFactory> */
     use HasFactory, HasUuids;
 
     protected $fillable = [
@@ -25,6 +26,7 @@ class Client extends Model
         'notes',
     ];
 
+    /** @return BelongsTo<Company, $this> */
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);

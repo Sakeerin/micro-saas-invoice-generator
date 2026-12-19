@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Invoice extends Model
 {
+    /** @use HasFactory<\Database\Factories\InvoiceFactory> */
     use HasFactory, HasUuids;
 
     protected $guarded = [];
@@ -35,21 +36,25 @@ class Invoice extends Model
         'exchange_rate' => 'decimal:6',
     ];
 
+    /** @return BelongsTo<Company, $this> */
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
     }
 
+    /** @return BelongsTo<Client, $this> */
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
     }
 
+    /** @return HasMany<InvoiceItem, $this> */
     public function items(): HasMany
     {
         return $this->hasMany(InvoiceItem::class)->orderBy('sort_order');
     }
 
+    /** @return HasMany<InvoiceActivity, $this> */
     public function activities(): HasMany
     {
         return $this->hasMany(InvoiceActivity::class)->orderByDesc('created_at');

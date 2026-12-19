@@ -29,11 +29,13 @@ class User extends Authenticatable implements MustVerifyEmail
         'avatar',
     ];
 
+    /** @return HasMany<Company, $this> */
     public function companies(): HasMany
     {
         return $this->hasMany(Company::class);
     }
 
+    /** @return HasOne<Subscription, $this> */
     public function subscription(): HasOne
     {
         return $this->hasOne(Subscription::class);

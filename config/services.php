@@ -45,6 +45,12 @@ return [
         'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-4-6'),
     ],
 
+    'browsershot' => [
+        'node_binary' => env('BROWSERSHOT_NODE_BINARY'),
+        'npm_binary' => env('BROWSERSHOT_NPM_BINARY'),
+        'chrome_binary' => env('BROWSERSHOT_CHROME_BINARY'),
+    ],
+
     'omise' => [
         'public_key' => env('OMISE_PUBLIC_KEY'),
         'secret_key' => env('OMISE_SECRET_KEY'),

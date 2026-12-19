@@ -113,7 +113,7 @@ class PdfController extends Controller
         $invoice->setRelation('company', $company);
         
         // Build items collection
-        $items = collect($request->items ?? [])->map(function ($itemData, $index) {
+        $items = $request->collect('items')->map(function ($itemData, $index) {
             $lineSubtotal = $itemData['quantity'] * $itemData['unit_price'];
             $lineTotal = $lineSubtotal * (1 - ($itemData['discount_percent'] ?? 0) / 100);
 

@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Http;
 class OmiseService
 {
     private string $secretKey;
-    private string $publicKey;
 
     public const PLANS = [
         'free'     => ['price' => 0,   'label' => 'Free',     'invoice_limit' => 5],
@@ -25,8 +24,7 @@ class OmiseService
 
     public function __construct()
     {
-        $this->secretKey = config('services.omise.secret_key', '');
-        $this->publicKey = config('services.omise.public_key', '');
+        $this->secretKey = config('services.omise.secret_key') ?? '';
     }
 
     public function createCustomer(User $user, string $cardToken): array
