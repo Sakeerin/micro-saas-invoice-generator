@@ -41,12 +41,9 @@ class DashboardController extends Controller
         $rawMonthly = Invoice::where('company_id', $companyId)
             ->where('status', 'paid')
             ->where('paid_at', '>=', $sixMonthsAgo)
-            ->selectRaw('YEAR(paid_at) as year, MONTH(paid_at) as month, SUM(total) as total')
-            ->groupBy('year', 'month')
-            ->orderBy('year')
-            ->orderBy('month')
-            ->get()
-            ->keyBy(fn ($row) => "{$row->year}-{$row->month}");
+            ->get(['paid_at', 'total'])
+            ->groupBy(fn ($invoice) => $invoice->paid_at->year.'-'.$invoice->paid_at->month)
+            ->map(fn ($invoices) => $invoices->sum('total'));
 
         // Build a full 6-month series (fill gaps with 0)
         $revenueByMonth = [];
@@ -55,13 +52,14 @@ class DashboardController extends Controller
             $key = $date->year.'-'.$date->month;
             $revenueByMonth[] = [
                 'label' => $date->locale('th')->isoFormat('MMM YY'),
-                'total' => isset($rawMonthly[$key]) ? (float) $rawMonthly[$key]->total : 0,
+                'total' => (float) ($rawMonthly[$key] ?? 0),
             ];
         }
 
         // ── Top 5 clients by revenue ────────────────────────────────────────────
         $topClients = Invoice::where('company_id', $companyId)
             ->where('status', 'paid')
+            ->toBase()
             ->select('client_name', 'client_name_en', 'client_id')
             ->selectRaw('SUM(total) as total_revenue, COUNT(*) as invoice_count')
             ->groupBy('client_id', 'client_name', 'client_name_en')
@@ -79,8 +77,8 @@ class DashboardController extends Controller
         $avgDays = Invoice::where('company_id', $companyId)
             ->where('status', 'paid')
             ->whereNotNull('paid_at')
-            ->selectRaw('AVG(DATEDIFF(paid_at, issue_date)) as avg_days')
-            ->value('avg_days');
+            ->get(['issue_date', 'paid_at'])
+            ->avg(fn ($invoice) => $invoice->issue_date->copy()->startOfDay()->diffInDays($invoice->paid_at->copy()->startOfDay()));
 
         // ── Recent invoices (last 5) ─────────────────────────────────────────────
         $recentInvoices = Invoice::where('company_id', $companyId)

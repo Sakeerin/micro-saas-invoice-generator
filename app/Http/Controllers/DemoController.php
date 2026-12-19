@@ -20,14 +20,14 @@ class DemoController extends Controller
         $demo = DB::transaction(function () {
             $email = 'demo_' . Str::random(8) . '@demo.invoiceapp.co';
 
-            $user = User::create([
+            $user = User::forceCreate([
                 'name'              => 'Demo User',
                 'email'             => $email,
                 'password'          => Hash::make(Str::random(32)),
                 'email_verified_at' => now(),
             ]);
 
-            $company = Company::create([
+            $company = $user->companies()->create([
                 'name'               => 'บริษัท สาธิต จำกัด',
                 'name_en'            => 'Demo Company Ltd.',
                 'tax_id'             => '0105563000001',
@@ -39,16 +39,14 @@ class DemoController extends Controller
                 'default_currency'   => 'THB',
             ]);
 
-            $user->companies()->attach($company->id, ['role' => 'owner']);
-
             // Clients
             $clients = collect([
                 [
                     'name'    => 'บริษัท ลูกค้าหนึ่ง จำกัด',
                     'name_en' => 'Client One Co., Ltd.',
                     'tax_id'  => '0105563000010',
-                    'email'   => 'client1@example.com',
-                    'phone'   => '02-111-1111',
+                    'contact_email'   => 'client1@example.com',
+                    'contact_phone'   => '02-111-1111',
                     'address' => '10 ถนนสีลม กรุงเทพฯ 10500',
                     'contact_name' => 'คุณสมชาย ใจดี',
                 ],
@@ -56,8 +54,8 @@ class DemoController extends Controller
                     'name'    => 'บริษัท เทคโนโลยีดี จำกัด',
                     'name_en' => 'GoodTech Co., Ltd.',
                     'tax_id'  => '0105563000020',
-                    'email'   => 'hello@goodtech.example.com',
-                    'phone'   => '02-222-2222',
+                    'contact_email'   => 'hello@goodtech.example.com',
+                    'contact_phone'   => '02-222-2222',
                     'address' => '99 ถนนพระราม 9 กรุงเทพฯ 10310',
                     'contact_name' => 'คุณสมหญิง รักงาน',
                 ],
@@ -65,8 +63,8 @@ class DemoController extends Controller
                     'name'    => 'นาย ฟรีแลนซ์ เดี่ยว',
                     'name_en' => 'Solo Freelancer',
                     'tax_id'  => null,
-                    'email'   => 'solo@example.com',
-                    'phone'   => '08-333-3333',
+                    'contact_email'   => 'solo@example.com',
+                    'contact_phone'   => '08-333-3333',
                     'address' => '5/10 บ้านพักอาศัย นนทบุรี 11000',
                     'contact_name' => 'นาย ฟรีแลนซ์ เดี่ยว',
                 ],
@@ -74,11 +72,11 @@ class DemoController extends Controller
 
             // Products
             collect([
-                ['name' => 'พัฒนาเว็บไซต์', 'name_en' => 'Website Development', 'price' => 50000, 'unit' => 'งาน'],
-                ['name' => 'ออกแบบ UI/UX',  'name_en' => 'UI/UX Design',         'price' => 15000, 'unit' => 'งาน'],
-                ['name' => 'SEO รายเดือน',  'name_en' => 'Monthly SEO',           'price' => 8000,  'unit' => 'เดือน'],
-                ['name' => 'Content Writing', 'name_en' => 'Content Writing',      'price' => 3000,  'unit' => 'บทความ'],
-                ['name' => 'Mobile App',     'name_en' => 'Mobile App Development','price' => 120000,'unit' => 'งาน'],
+                ['name' => 'พัฒนาเว็บไซต์', 'name_en' => 'Website Development', 'unit_price' => 50000, 'unit' => 'งาน'],
+                ['name' => 'ออกแบบ UI/UX',  'name_en' => 'UI/UX Design',         'unit_price' => 15000, 'unit' => 'งาน'],
+                ['name' => 'SEO รายเดือน',  'name_en' => 'Monthly SEO',           'unit_price' => 8000,  'unit' => 'เดือน'],
+                ['name' => 'Content Writing', 'name_en' => 'Content Writing',      'unit_price' => 3000,  'unit' => 'บทความ'],
+                ['name' => 'Mobile App',     'name_en' => 'Mobile App Development','unit_price' => 120000,'unit' => 'งาน'],
             ])->each(fn($p) => Product::create(array_merge($p, ['company_id' => $company->id])));
 
             // Invoices
@@ -169,6 +167,10 @@ class DemoController extends Controller
                 $invoice = Invoice::create([
                     'company_id'     => $company->id,
                     'client_id'      => $inv['client']->id,
+                    'client_name'    => $inv['client']->name,
+                    'client_name_en' => $inv['client']->name_en,
+                    'client_address' => $inv['client']->address,
+                    'client_tax_id'  => $inv['client']->tax_id,
                     'invoice_number' => $inv['number'],
                     'status'         => $inv['status'],
                     'issue_date'     => $inv['issue_date'],
@@ -177,6 +179,7 @@ class DemoController extends Controller
                     'vat_rate'       => $inv['vat_rate'],
                     'wht_rate'       => $inv['wht_rate'],
                     'subtotal'       => $subtotal,
+                    'subtotal_after_discount' => $subtotal,
                     'vat_amount'     => $vatAmount,
                     'wht_amount'     => $whtAmount,
                     'total'          => $total,
