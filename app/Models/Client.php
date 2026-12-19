@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\InvoiceListCache;
 use Database\Factories\ClientFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,6 +27,13 @@ class Client extends Model
         'default_currency',
         'notes',
     ];
+
+    protected static function booted(): void
+    {
+        // The invoice list caches clients for its filter and shows client names
+        static::saved(fn (Client $client) => InvoiceListCache::flush($client->company_id));
+        static::deleted(fn (Client $client) => InvoiceListCache::flush($client->company_id));
+    }
 
     /** @return BelongsTo<Company, $this> */
     public function company(): BelongsTo

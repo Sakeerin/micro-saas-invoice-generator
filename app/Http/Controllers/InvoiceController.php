@@ -9,9 +9,9 @@ use App\Models\Product;
 use App\Services\InvoicePdfService;
 use App\Services\TaxCalculationInput;
 use App\Services\TaxEngineService;
+use App\Support\InvoiceListCache;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -45,10 +45,10 @@ class InvoiceController extends Controller
         $filters = $request->only(['status', 'client_id', 'search']);
         $page = $request->input('page', 1);
 
-        $cacheKey = "invoice_list.{$company->id}.".md5(json_encode(array_merge($filters, ['page' => $page])));
-
-        [$invoices, $clients] = Cache::tags(["company_invoices.{$company->id}"])
-            ->remember($cacheKey, 60, function () use ($company, $filters) {
+        [$invoices, $clients] = InvoiceListCache::remember(
+            $company->id,
+            array_merge($filters, ['page' => $page]),
+            function () use ($company, $filters) {
                 $query = Invoice::where('company_id', $company->id)->with('client');
 
                 if (! empty($filters['status'])) {
@@ -69,18 +69,14 @@ class InvoiceController extends Controller
                     $query->orderBy('created_at', 'desc')->paginate(10)->withQueryString(),
                     Client::where('company_id', $company->id)->get(),
                 ];
-            });
+            },
+        );
 
         return Inertia::render('Invoices/Index', [
             'invoices' => $invoices,
             'filters' => $filters,
             'clients' => $clients,
         ]);
-    }
-
-    private function flushInvoiceCache(string $companyId): void
-    {
-        Cache::tags(["company_invoices.{$companyId}"])->flush();
     }
 
     /**
@@ -199,8 +195,6 @@ class InvoiceController extends Controller
             $subscription->increment('invoice_count_this_month');
         }
 
-        $this->flushInvoiceCache($company->id);
-
         return redirect()->route('invoices.index');
     }
 
@@ -217,8 +211,6 @@ class InvoiceController extends Controller
         }
 
         $invoice->delete();
-
-        $this->flushInvoiceCache($company->id);
 
         return redirect()->route('invoices.index');
     }
@@ -277,8 +269,6 @@ class InvoiceController extends Controller
 
             $company->increment('invoice_next_number');
         });
-
-        $this->flushInvoiceCache($company->id);
 
         return redirect()->route('invoices.index');
     }
@@ -412,8 +402,6 @@ class InvoiceController extends Controller
             'type' => 'paid',
             'meta' => ['user_id' => auth()->id()],
         ]);
-
-        $this->flushInvoiceCache($company->id);
 
         return back()->with('success', 'Invoice marked as paid.');
     }

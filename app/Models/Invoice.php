@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\InvoiceListCache;
 use Database\Factories\InvoiceFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -36,6 +37,13 @@ class Invoice extends Model
         'total' => 'decimal:2',
         'exchange_rate' => 'decimal:6',
     ];
+
+    protected static function booted(): void
+    {
+        // Covers every writer (controllers, overdue command, view tracking, PDF jobs)
+        static::saved(fn (Invoice $invoice) => InvoiceListCache::flush($invoice->company_id));
+        static::deleted(fn (Invoice $invoice) => InvoiceListCache::flush($invoice->company_id));
+    }
 
     /** @return BelongsTo<Company, $this> */
     public function company(): BelongsTo
