@@ -35,11 +35,17 @@ class TaxEngineService
         $subtotalAfterDiscount = $subtotal - $discountAmount;
 
         // 3. VAT คำนวณบน subtotal หลัง discount
-        //    กรณีราคารวม VAT แล้ว: vat = subtotal × rate / (100 + rate)
-        //    กรณีราคายังไม่รวม VAT: vat = subtotal × rate / 100
-        $vatAmount = $input->vatIncluded
-            ? round($subtotalAfterDiscount * $input->vatRate / (100 + $input->vatRate), 2)
-            : round($subtotalAfterDiscount * $input->vatRate / 100, 2);
+        if ($input->vatIncluded) {
+            // ราคารวม VAT แล้ว: ถอด VAT ออกให้ subtotal/discount เป็นยอดก่อน VAT
+            // VAT = ยอดรวม - ยอดก่อน VAT เพื่อให้ยอดก่อน VAT + VAT เท่ากับราคาที่กรอกพอดี
+            $grossAfterDiscount = $subtotalAfterDiscount;
+            $subtotalAfterDiscount = round($grossAfterDiscount * 100 / (100 + $input->vatRate), 2);
+            $vatAmount = round($grossAfterDiscount - $subtotalAfterDiscount, 2);
+            $subtotal = round($subtotal * 100 / (100 + $input->vatRate), 2);
+            $discountAmount = round($subtotal - $subtotalAfterDiscount, 2);
+        } else {
+            $vatAmount = round($subtotalAfterDiscount * $input->vatRate / 100, 2);
+        }
 
         // 4. WHT คำนวณบน subtotal (ก่อน VAT ตามกฎหมายภาษีไทย)
         $whtAmount = round($subtotalAfterDiscount * $input->whtRate / 100, 2);

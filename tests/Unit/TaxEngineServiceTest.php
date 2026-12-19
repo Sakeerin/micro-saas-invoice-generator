@@ -165,4 +165,91 @@ class TaxEngineServiceTest extends TestCase
         $this->assertEquals(63.0, $result->vatAmount);
         $this->assertEquals(963.0, $result->total);
     }
+
+    public function test_vat_included_prices_are_split_into_net_and_vat()
+    {
+        $input = new TaxCalculationInput(
+            items: [
+                ['quantity' => 1, 'unit_price' => 107, 'discount_percent' => 0],
+            ],
+            vatRate: 7.0,
+            vatIncluded: true,
+            whtRate: 3.0
+        );
+
+        $result = $this->service->calculate($input);
+
+        // WHT is on the pre-VAT amount, and VAT is not added on top again
+        $this->assertEquals(100.0, $result->subtotal);
+        $this->assertEquals(100.0, $result->subtotalAfterDiscount);
+        $this->assertEquals(7.0, $result->vatAmount);
+        $this->assertEquals(3.0, $result->whtAmount);
+        $this->assertEquals(104.0, $result->total);
+    }
+
+    public function test_vat_included_with_invoice_discount()
+    {
+        $input = new TaxCalculationInput(
+            items: [
+                ['quantity' => 2, 'unit_price' => 535, 'discount_percent' => 0],
+            ],
+            discountType: 'percent',
+            discountValue: 10,
+            vatRate: 7.0,
+            vatIncluded: true,
+            whtRate: 3.0
+        );
+
+        $result = $this->service->calculate($input);
+
+        // Gross 1,070 - 10% = 963 incl. VAT = 900 net + 63 VAT
+        $this->assertEquals(1000.0, $result->subtotal);
+        $this->assertEquals(100.0, $result->discountAmount);
+        $this->assertEquals(900.0, $result->subtotalAfterDiscount);
+        $this->assertEquals(63.0, $result->vatAmount);
+        $this->assertEquals(27.0, $result->whtAmount);
+        $this->assertEquals(936.0, $result->total);
+    }
+
+    public function test_vat_included_rounding_keeps_the_gross_total()
+    {
+        $input = new TaxCalculationInput(
+            items: [
+                ['quantity' => 1, 'unit_price' => 100, 'discount_percent' => 0],
+            ],
+            vatRate: 7.0,
+            vatIncluded: true,
+        );
+
+        $result = $this->service->calculate($input);
+
+        // 100 / 1.07 = 93.457...; net and VAT must still add up to exactly 100
+        $this->assertEquals(93.46, $result->subtotalAfterDiscount);
+        $this->assertEquals(6.54, $result->vatAmount);
+        $this->assertEquals(100.0, $result->total);
+    }
+
+    public function test_totals_always_reconcile()
+    {
+        foreach ([false, true] as $vatIncluded) {
+            $result = $this->service->calculate(new TaxCalculationInput(
+                items: [
+                    ['quantity' => 3, 'unit_price' => 333.33, 'discount_percent' => 5],
+                    ['quantity' => 1, 'unit_price' => 1234.56, 'discount_percent' => 0],
+                ],
+                discountType: 'amount',
+                discountValue: 99.99,
+                vatRate: 7.0,
+                vatIncluded: $vatIncluded,
+                whtRate: 3.0
+            ));
+
+            $this->assertEqualsWithDelta($result->subtotal - $result->discountAmount, $result->subtotalAfterDiscount, 0.001);
+            $this->assertEqualsWithDelta(
+                $result->subtotalAfterDiscount + $result->vatAmount - $result->whtAmount,
+                $result->total,
+                0.001,
+            );
+        }
+    }
 }
