@@ -2,7 +2,7 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { ref, watch, computed } from 'vue';
-import debounce from 'lodash/debounce';
+import { useDebounceFn } from '@vueuse/core';
 import Modal from '@/Components/Modal.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import { usePage } from '@inertiajs/vue3';
@@ -93,7 +93,7 @@ const formatCurrency = (amount, currency) => {
 // Handle filtering
 watch(
     () => filterForm.data(),
-    debounce(() => {
+    useDebounceFn(() => {
         filterForm.get(route('invoices.index'), {
             preserveState: true,
             preserveScroll: true,
