@@ -1,10 +1,10 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "sakeerin/micro-saas-invoice-generator",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
-    "license": "MIT",
+    "description": "Thai-first invoicing SaaS with automatic VAT and withholding tax, bilingual Thai/English PDFs, and share links with view tracking.",
+    "keywords": ["invoice", "saas", "thailand", "vat", "withholding-tax", "laravel", "inertia", "vue"],
+    "license": "proprietary",
     "require": {
         "php": "^8.2",
         "inertiajs/inertia-laravel": "^2.0",

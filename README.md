@@ -1,59 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Micro-SaaS Invoice Generator
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Thai-first invoicing SaaS for freelancers and small businesses — automatic VAT 7% and withholding tax, bilingual Thai/English PDFs, and share links with view tracking.
 
-## About Laravel
+ระบบออกใบแจ้งหนี้และใบกำกับภาษีสำหรับฟรีแลนซ์และ SME ไทย คำนวณ VAT และภาษีหัก ณ ที่จ่ายถูกต้องตามกฎหมาย ออก PDF สองภาษาได้ในใบเดียว ไม่ต้องใช้ Excel template ที่คำนวณผิดบ่อยอีกต่อไป
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ฟีเจอร์หลัก
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Tax engine** คำนวณ VAT 7% (ทั้งแบบราคารวมและไม่รวม VAT), ภาษีหัก ณ ที่จ่าย (1%, 3%, 5%), ส่วนลดรายบรรทัดและส่วนลดท้ายบิล
+- **PDF สองภาษา** ไทย + อังกฤษในใบเดียว มี 5 template (Modern, Classic, Minimal, Corporate, Creative) render ด้วย headless Chrome ทำให้ฟอนต์ไทยแสดงผลถูกต้อง
+- **ค้นหาข้อมูลบริษัทจากเลขนิติบุคคล** ผ่าน DBD Open API ไม่ต้องพิมพ์ชื่อและที่อยู่ลูกค้าซ้ำ
+- **AI autofill** แนะนำรายการสินค้า/บริการจากประวัติการออกใบแจ้งหนี้ (Claude API)
+- **Share link + viewed tracking** ส่งลิงก์ให้ลูกค้าเปิดดู และรู้ว่าลูกค้าเปิดแล้วหรือยัง
+- **สถานะใบแจ้งหนี้** draft → sent → viewed → paid (หรือ cancelled) พร้อมเปลี่ยนเป็น overdue อัตโนมัติทุกวัน และบันทึก activity log
+- **จัดการลูกค้าและสินค้า** พร้อมเลขที่เอกสารแบบ running number ตาม prefix ของบริษัท
+- **Dashboard** สรุปยอดขายและสถานะใบแจ้งหนี้
+- **Subscription billing** ผ่าน Omise (แผน Free / Pro / Business)
+- **Demo account** เปิด `/demo` เพื่อทดลองใช้ด้วยข้อมูลตัวอย่างโดยไม่ต้องสมัคร
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## แผนราคา
 
-## Learning Laravel
+| แผน | ราคา/เดือน | Invoice/เดือน | Templates | AI + Tracking | Users |
+|---|---|---|---|---|---|
+| Free | ฿0 | 5 | 1 | – | 1 |
+| Pro | ฿199 | ไม่จำกัด | 5 + โลโก้ | ✓ | 1 |
+| Business | ฿499 | ไม่จำกัด | 5 + custom | ✓ | 3 |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Tech stack
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Layer | ที่ใช้ |
+|---|---|
+| Backend | Laravel 12, PHP 8.2+, Sanctum, Socialite (Google login), Horizon |
+| Frontend | Vue 3, Inertia.js, Tailwind CSS, Chart.js |
+| PDF | Spatie Browsershot + Puppeteer (headless Chrome) |
+| Storage | Spatie Media Library, S3-compatible storage (Cloudflare R2) |
+| Data | MySQL 8, Redis (queue และ cache) |
+| External | Claude API, Omise, DBD Open API, Resend |
+| Tooling | PHPUnit, PHPStan/Larastan, Pint, Laravel Sail, Azure Pipelines |
 
-## Laravel Sponsors
+## เริ่มต้นใช้งาน (local)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### สิ่งที่ต้องมี
 
-### Premium Partners
+- PHP 8.2+ และ Composer
+- Node.js 20+ และ npm (Puppeteer ต้องใช้ Node ในการสร้าง PDF)
+- MySQL 8 หรือ SQLite, Redis
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### ติดตั้ง
 
-## Contributing
+```bash
+git clone https://github.com/Sakeerin/micro-saas-invoice-generator.git
+cd micro-saas-invoice-generator
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+composer setup   # install dependencies, สร้าง .env, generate key, migrate, build assets
+composer dev     # รัน server, queue worker, log viewer และ Vite พร้อมกัน
+```
 
-## Code of Conduct
+เปิด http://localhost:8000 แล้วเข้า `/demo` เพื่อดูระบบพร้อมข้อมูลตัวอย่าง
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### ใช้ Docker (Laravel Sail)
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail npm install && ./vendor/bin/sail npm run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Environment variables
+
+นอกจากค่ามาตรฐานของ Laravel (`APP_*`, `DB_*`, `REDIS_*`, `MAIL_*`, `AWS_*`) ให้ตั้งค่าต่อไปนี้ใน `.env` ตามฟีเจอร์ที่ต้องการใช้
+
+| ตัวแปร | ใช้กับ |
+|---|---|
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | AI autofill |
+| `OMISE_PUBLIC_KEY`, `OMISE_SECRET_KEY`, `OMISE_WEBHOOK_SECRET` | Subscription billing |
+| `DBD_API_KEY`, `DBD_API_URL` | ค้นหาข้อมูลบริษัทจากเลขนิติบุคคล |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URL` | Login ด้วย Google |
+| `RESEND_API_KEY` | ส่งอีเมลใบแจ้งหนี้ |
+| `BROWSERSHOT_NODE_BINARY`, `BROWSERSHOT_NPM_BINARY`, `BROWSERSHOT_CHROME_BINARY` | path ของ Node, npm และ Chrome สำหรับสร้าง PDF (ถ้าไม่อยู่ที่ค่า default) |
+
+ฟีเจอร์ที่ไม่ได้ตั้งค่า key ไว้จะถูกข้ามไป เช่น ถ้าไม่มี `DBD_API_KEY` ระบบจะไม่ค้นหาข้อมูลบริษัทให้ ใน environment `local` สามารถทดสอบการค้นหาด้วยเลข `0000000000001` ได้
+
+### Scheduler และ queue
+
+- การสร้าง PDF และส่งอีเมลทำงานผ่าน queue ต้องรัน `php artisan queue:work` (หรือ `php artisan horizon` บน production)
+- คำสั่ง `invoices:check-overdue` รันทุกวันเวลา 00:01 ต้องตั้ง cron ให้เรียก `php artisan schedule:run` ทุกนาที
+
+## Testing
+
+```bash
+composer test                 # PHPUnit
+./vendor/bin/phpstan analyse  # static analysis
+./vendor/bin/pint             # code style
+```
+
+## โครงสร้างที่สำคัญ
+
+```
+app/Services/
+  TaxEngineService.php     คำนวณ VAT / WHT / ส่วนลด
+  InvoicePdfService.php    HTML → PDF ด้วย Browsershot
+  DbtLookupService.php     ค้นหาบริษัทจาก DBD
+  AiAutofillService.php    แนะนำ line items ด้วย Claude
+  OmiseService.php         subscription billing
+resources/views/pdf/templates/   template PDF ทั้ง 5 แบบ
+resources/js/Pages/              หน้า Vue (Invoices, Clients, Products, Settings, Dashboard)
+```
+
+แผนการพัฒนาและรายละเอียดการออกแบบทั้งหมดอยู่ใน [implementation-plan.md](implementation-plan.md)
+
+## ข้อจำกัดความรับผิดชอบ
+
+ระบบนี้ช่วยคำนวณภาษีตามหลักเกณฑ์ทั่วไปของกรมสรรพากร แต่ไม่ใช่คำแนะนำทางภาษีหรือกฎหมาย กรณีที่ซับซ้อนควรตรวจสอบกับนักบัญชีหรือผู้เชี่ยวชาญ
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proprietary — สงวนสิทธิ์ทั้งหมด เผยแพร่ซอร์สโค้ดเพื่อให้อ่านและประเมินเท่านั้น ห้ามนำไปใช้ แก้ไข เผยแพร่ หรือเปิดให้บริการโดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร ดูรายละเอียดใน [LICENSE](LICENSE)
