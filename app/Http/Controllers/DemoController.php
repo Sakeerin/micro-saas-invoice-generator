@@ -24,6 +24,7 @@ class DemoController extends Controller
                 'email' => $email,
                 'password' => Hash::make(Str::random(32)),
                 'email_verified_at' => now(),
+                'is_demo' => true,
             ]);
 
             $company = $user->companies()->create([

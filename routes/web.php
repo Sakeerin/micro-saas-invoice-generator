@@ -26,7 +26,11 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
-Route::get('/demo', [DemoController::class, 'create'])->name('demo');
+// Demo account: POST only so crawlers following links never create accounts
+Route::post('/demo', [DemoController::class, 'create'])
+    ->name('demo')
+    ->middleware('throttle:demo');
+Route::get('/demo', fn () => redirect('/'));
 
 // Public pages
 Route::get('/pricing', function () {

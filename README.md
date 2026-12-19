@@ -15,7 +15,7 @@
 - **จัดการลูกค้าและสินค้า** พร้อมเลขที่เอกสารแบบ running number ตาม prefix ของบริษัท
 - **Dashboard** สรุปยอดขายและสถานะใบแจ้งหนี้
 - **Subscription billing** ผ่าน Omise (แผน Free / Pro / Business)
-- **Demo account** เปิด `/demo` เพื่อทดลองใช้ด้วยข้อมูลตัวอย่างโดยไม่ต้องสมัคร
+- **Demo account** กดปุ่ม "ลอง Demo" เพื่อทดลองใช้ด้วยข้อมูลตัวอย่างโดยไม่ต้องสมัคร บัญชี demo ถูกลบอัตโนมัติหลัง 24 ชั่วโมง
 
 ## แผนราคา
 
@@ -55,7 +55,7 @@ composer setup   # install dependencies, สร้าง .env, generate key, mig
 composer dev     # รัน server, queue worker, log viewer และ Vite พร้อมกัน
 ```
 
-เปิด http://localhost:8000 แล้วเข้า `/demo` เพื่อดูระบบพร้อมข้อมูลตัวอย่าง
+เปิด http://localhost:8000 แล้วกดปุ่ม "ลอง Demo" เพื่อดูระบบพร้อมข้อมูลตัวอย่าง
 
 ### ใช้ Docker (Laravel Sail)
 
@@ -85,7 +85,9 @@ cp .env.example .env
 ### Scheduler และ queue
 
 - การสร้าง PDF และส่งอีเมลทำงานผ่าน queue ต้องรัน `php artisan queue:work` (หรือ `php artisan horizon` บน production)
-- คำสั่ง `invoices:check-overdue` รันทุกวันเวลา 00:01 ต้องตั้ง cron ให้เรียก `php artisan schedule:run` ทุกนาที
+- ต้องตั้ง cron ให้เรียก `php artisan schedule:run` ทุกนาที เพื่อให้งานตามเวลาทำงาน:
+  - `invoices:check-overdue` ทุกวันเวลา 00:01 เปลี่ยนใบแจ้งหนี้ที่เลยกำหนดเป็น overdue
+  - `model:prune` ทุกชั่วโมง ลบบัญชี demo ที่เก่ากว่า 24 ชั่วโมงพร้อมข้อมูลทั้งหมด
 
 ## Testing
 

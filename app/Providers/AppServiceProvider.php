@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(100)->by($request->ip());
         });
 
+        // Demo accounts: each one seeds a company with clients and invoices
+        RateLimiter::for('demo', function (Request $request) {
+            return Limit::perHour(10)->by($request->ip());
+        });
+
         // PDF generation: 5 req/min per authenticated user (or IP for guests)
         RateLimiter::for('pdf-generate', function (Request $request) {
             return Limit::perMinute(5)->by($request->user()?->id ?: $request->ip());

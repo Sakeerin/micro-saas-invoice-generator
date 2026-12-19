@@ -163,7 +163,7 @@ const plans = [
                         <Link :href="route('login')" class="text-sm text-gray-600 hover:text-gray-900 hidden sm:block">
                             เข้าสู่ระบบ
                         </Link>
-                        <Link :href="route('demo')" class="text-sm border border-gray-300 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-50 hidden sm:block">
+                        <Link :href="route('demo')" method="post" as="button" class="text-sm border border-gray-300 text-gray-700 px-3 py-1.5 rounded-lg hover:bg-gray-50 hidden sm:block">
                             ลอง Demo
                         </Link>
                         <Link :href="route('register')" class="text-sm bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 font-semibold transition-colors">
@@ -211,7 +211,7 @@ const plans = [
                             <ArrowRightIcon class="w-4 h-4" />
                         </Link>
                         <Link
-                            :href="route('demo')"
+                            :href="route('demo')" method="post" as="button"
                             class="inline-flex items-center gap-2 px-7 py-3.5 bg-white border border-gray-300 text-gray-700 font-semibold text-base rounded-xl hover:bg-gray-50 transition-colors"
                         >
                             <PlayCircleIcon class="w-5 h-5 text-indigo-500" />
@@ -385,7 +385,7 @@ const plans = [
                             <p class="text-sm text-gray-500">Demo account พร้อมข้อมูลตัวอย่างให้สำรวจ</p>
                         </div>
                         <Link
-                            :href="route('demo')"
+                            :href="route('demo')" method="post" as="button"
                             class="inline-flex items-center gap-2 bg-indigo-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition-colors text-sm whitespace-nowrap"
                         >
                             เปิด Demo ทันที <ArrowRightIcon class="w-4 h-4" />
@@ -513,7 +513,7 @@ const plans = [
                         สมัครฟรีเดี๋ยวนี้ <ArrowRightIcon class="w-5 h-5" />
                     </Link>
                     <Link
-                        :href="route('demo')"
+                        :href="route('demo')" method="post" as="button"
                         class="inline-flex items-center gap-2 border-2 border-white/30 text-white font-semibold px-6 py-4 rounded-xl hover:bg-white/10 transition-colors text-base"
                     >
                         ดู Demo ก่อน
@@ -540,7 +540,7 @@ const plans = [
                         <ul class="space-y-2 text-xs">
                             <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
                             <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
-                            <li><Link :href="route('demo')" class="hover:text-white transition-colors">Demo</Link></li>
+                            <li><Link :href="route('demo')" method="post" as="button" class="hover:text-white transition-colors">Demo</Link></li>
                         </ul>
                     </div>
                     <div>
