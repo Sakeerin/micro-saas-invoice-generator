@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class InvoiceActivity extends Model
 {
-
     public $timestamps = false;
 
     protected $fillable = [

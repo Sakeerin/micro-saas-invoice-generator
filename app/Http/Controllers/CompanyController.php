@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Company;
 use App\Models\Subscription;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -42,7 +41,7 @@ class CompanyController extends Controller
         if ($request->hasFile('logo')) {
             $company->addMediaFromRequest('logo')
                 ->toMediaCollection('logo');
-            
+
             $company->update(['logo_url' => $company->getFirstMediaUrl('logo')]);
         }
 

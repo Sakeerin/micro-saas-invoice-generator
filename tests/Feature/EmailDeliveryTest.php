@@ -2,13 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Mail\InvoiceMail;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Invoice;
 use App\Models\User;
-use App\Mail\InvoiceMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithoutMiddleware;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\TestCase;

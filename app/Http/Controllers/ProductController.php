@@ -12,7 +12,7 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $company = Auth::user()->companies()->first();
-        
+
         $products = $company->products()
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {

@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\InvoicePdfReady;
 use App\Models\Invoice;
 use App\Services\InvoicePdfService;
 use Illuminate\Bus\Queueable;
@@ -46,15 +47,15 @@ class GenerateInvoicePdfJob implements ShouldQueue
         try {
             Log::info("Generating PDF for Invoice: {$this->invoice->invoice_number}");
             $pdfService->generate($this->invoice);
-            
+
             $this->invoice->activities()->create([
                 'type' => 'pdf_generated',
                 'meta' => ['hash' => $this->invoice->pdf_hash],
             ]);
 
             // Broadcast that the PDF is ready
-            \App\Events\InvoicePdfReady::dispatch($this->invoice);
-            
+            InvoicePdfReady::dispatch($this->invoice);
+
             Log::info("PDF Generated and broadcasted for Invoice: {$this->invoice->invoice_number}");
         } catch (\Exception $e) {
             Log::error("Failed to generate PDF for Invoice: {$this->invoice->invoice_number}. Error: {$e->getMessage()}");

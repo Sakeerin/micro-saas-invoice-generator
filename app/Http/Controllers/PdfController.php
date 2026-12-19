@@ -8,8 +8,8 @@ use App\Models\InvoiceItem;
 use App\Services\InvoicePdfService;
 use App\Services\TaxCalculationInput;
 use App\Services\TaxEngineService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class PdfController extends Controller
 {
@@ -18,7 +18,7 @@ class PdfController extends Controller
         // Verify ownership
         $user = auth()->user();
         $company = $user->companies()->first();
-        if (!$company || $invoice->company_id !== $company->id) {
+        if (! $company || $invoice->company_id !== $company->id) {
             abort(403);
         }
 
@@ -39,7 +39,7 @@ class PdfController extends Controller
         // Verify ownership
         $user = auth()->user();
         $company = $user->companies()->first();
-        if (!$company || $invoice->company_id !== $company->id) {
+        if (! $company || $invoice->company_id !== $company->id) {
             abort(403);
         }
 
@@ -67,7 +67,7 @@ class PdfController extends Controller
     {
         $user = auth()->user();
         $company = $user->companies()->first();
-        if (!$company) {
+        if (! $company) {
             abort(403);
         }
 
@@ -86,8 +86,8 @@ class PdfController extends Controller
         $invoice = new Invoice([
             'invoice_number' => $request->invoice_number,
             'reference' => $request->reference,
-            'issue_date' => $request->issue_date ? \Carbon\Carbon::parse($request->issue_date) : now(),
-            'due_date' => $request->due_date ? \Carbon\Carbon::parse($request->due_date) : null,
+            'issue_date' => $request->issue_date ? Carbon::parse($request->issue_date) : now(),
+            'due_date' => $request->due_date ? Carbon::parse($request->due_date) : null,
             'currency' => $request->currency ?? $company->default_currency ?? 'THB',
             'language' => $request->language ?? 'th-en',
             'template' => $request->template ?? 'modern',
@@ -111,7 +111,7 @@ class PdfController extends Controller
         ]);
 
         $invoice->setRelation('company', $company);
-        
+
         // Build items collection
         $items = $request->collect('items')->map(function ($itemData, $index) {
             $lineSubtotal = $itemData['quantity'] * $itemData['unit_price'];
@@ -129,7 +129,7 @@ class PdfController extends Controller
                 'line_total' => $lineTotal,
             ]);
         });
-        
+
         $invoice->setRelation('items', $items);
 
         return view("pdf.templates.{$invoice->template}", [

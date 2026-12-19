@@ -16,7 +16,7 @@ class BillingController extends Controller
 
         return Inertia::render('Settings/Billing', [
             'subscription' => $subscription,
-            'plans'        => OmiseService::PLANS,
+            'plans' => OmiseService::PLANS,
             'omisePublicKey' => config('services.omise.public_key'),
         ]);
     }
@@ -24,7 +24,7 @@ class BillingController extends Controller
     public function upgrade(Request $request, OmiseService $omise)
     {
         $request->validate([
-            'plan'       => 'required|in:pro,business',
+            'plan' => 'required|in:pro,business',
             'card_token' => 'required|string',
         ]);
 
@@ -33,7 +33,7 @@ class BillingController extends Controller
         try {
             $omise->upgradeUser($user, $request->plan, $request->card_token);
         } catch (\Exception $e) {
-            return back()->withErrors(['card_token' => 'การชำระเงินล้มเหลว: ' . $e->getMessage()]);
+            return back()->withErrors(['card_token' => 'การชำระเงินล้มเหลว: '.$e->getMessage()]);
         }
 
         return back()->with('success', 'อัปเกรดแผนสำเร็จ');
@@ -46,7 +46,7 @@ class BillingController extends Controller
         try {
             $omise->downgradeToFree($user);
         } catch (\Exception $e) {
-            return back()->withErrors(['error' => 'ไม่สามารถยกเลิกได้: ' . $e->getMessage()]);
+            return back()->withErrors(['error' => 'ไม่สามารถยกเลิกได้: '.$e->getMessage()]);
         }
 
         return back()->with('success', 'ยกเลิกแผนแล้ว จะกลับมาใช้แผน Free เมื่อสิ้นรอบ');

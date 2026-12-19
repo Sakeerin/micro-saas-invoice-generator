@@ -9,9 +9,9 @@ use Spatie\Browsershot\Browsershot;
 class InvoicePdfService
 {
     private const THAI_FONTS = [
-        'Sarabun'       => 'Sarabun-Regular.ttf',
-        'Sarabun-Bold'  => 'Sarabun-Bold.ttf',
-        'NotoSansThai'  => 'NotoSansThai-Regular.ttf',
+        'Sarabun' => 'Sarabun-Regular.ttf',
+        'Sarabun-Bold' => 'Sarabun-Bold.ttf',
+        'NotoSansThai' => 'NotoSansThai-Regular.ttf',
     ];
 
     public function generate(Invoice $invoice): string
@@ -38,7 +38,7 @@ class InvoicePdfService
         } elseif (config('app.env') === 'production') {
             $browsershot->setNpmBinary('/usr/local/bin/npm');
         }
-        
+
         if (config('services.browsershot.chrome_binary')) {
             $browsershot->setChromePath(config('services.browsershot.chrome_binary'));
         }
@@ -48,21 +48,21 @@ class InvoicePdfService
         // 3. Upload to Cloudflare R2 (or fallback to public for dev)
         $filename = "invoices/{$invoice->company_id}/{$invoice->id}.pdf";
         $disk = config('filesystems.default') === 'r2' ? 'r2' : 'public';
-        
+
         Storage::disk($disk)->put($filename, $pdf, [
             'ContentType' => 'application/pdf',
             'CacheControl' => 'max-age=3600',
         ]);
 
         // 4. Update invoice record with temporary URL and hash
-        $pdfUrl = $disk === 'r2' 
+        $pdfUrl = $disk === 'r2'
             ? Storage::disk($disk)->temporaryUrl($filename, now()->addHours(24))
             : Storage::disk($disk)->url($filename);
-            
+
         $pdfHash = $this->calculateHash($invoice);
 
         $invoice->update([
-            'pdf_url'  => $pdfUrl,
+            'pdf_url' => $pdfUrl,
             'pdf_hash' => $pdfHash,
         ]);
 
@@ -92,12 +92,13 @@ class InvoicePdfService
                 }\n";
             }
         }
+
         return $css;
     }
 
     public function isCacheValid(Invoice $invoice): bool
     {
-        if (!$invoice->pdf_hash || !$invoice->pdf_url) {
+        if (! $invoice->pdf_hash || ! $invoice->pdf_url) {
             return false;
         }
 
@@ -106,6 +107,6 @@ class InvoicePdfService
 
     private function calculateHash(Invoice $invoice): string
     {
-        return hash('sha256', $invoice->updated_at->timestamp . $invoice->id);
+        return hash('sha256', $invoice->updated_at->timestamp.$invoice->id);
     }
 }

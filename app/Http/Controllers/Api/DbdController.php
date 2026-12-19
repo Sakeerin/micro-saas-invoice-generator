@@ -16,7 +16,7 @@ class DbdController extends Controller
 
         $data = $dbdService->lookup($request->tax_id);
 
-        if (!$data) {
+        if (! $data) {
             return response()->json(['message' => 'Company not found or API error.'], 404);
         }
 

@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
-use App\Models\Company;
 use App\Models\Client;
+use App\Models\Company;
+use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Invoice>
+ * @extends Factory<Invoice>
  */
 class InvoiceFactory extends Factory
 {
@@ -21,7 +22,7 @@ class InvoiceFactory extends Factory
         return [
             'company_id' => Company::factory(),
             'client_id' => Client::factory(),
-            'invoice_number' => 'INV-' . date('Y') . '-' . $this->faker->numerify('####'),
+            'invoice_number' => 'INV-'.date('Y').'-'.$this->faker->numerify('####'),
             'issue_date' => now(),
             'client_name' => $this->faker->name(),
             'client_address' => $this->faker->address(),

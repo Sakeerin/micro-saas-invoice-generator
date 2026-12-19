@@ -2,16 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Jobs\GenerateInvoicePdfJob;
 use App\Models\Client;
 use App\Models\Company;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\User;
 use App\Services\InvoicePdfService;
-use App\Jobs\GenerateInvoicePdfJob;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class InvoicePdfTest extends TestCase
@@ -68,8 +68,8 @@ class InvoicePdfTest extends TestCase
             'sort_order' => 0,
         ]);
 
-        $service = new InvoicePdfService();
-        
+        $service = new InvoicePdfService;
+
         // Use try-catch to handle environments without node/puppeteer
         try {
             $pdfUrl = $service->generate($invoice);
@@ -80,7 +80,7 @@ class InvoicePdfTest extends TestCase
             $filename = "invoices/{$invoice->company_id}/{$invoice->id}.pdf";
             Storage::disk('public')->assertExists($filename);
         } catch (\Exception $e) {
-            $this->markTestSkipped('Browsershot/Puppeteer not available: ' . $e->getMessage());
+            $this->markTestSkipped('Browsershot/Puppeteer not available: '.$e->getMessage());
         }
     }
 
@@ -92,7 +92,7 @@ class InvoicePdfTest extends TestCase
         $user = User::factory()->create();
         $company = Company::factory()->create(['user_id' => $user->id]);
         $client = Client::factory()->create(['company_id' => $company->id]);
-        
+
         $invoice = Invoice::factory()->create([
             'company_id' => $company->id,
             'client_id' => $client->id,
@@ -118,15 +118,15 @@ class InvoicePdfTest extends TestCase
         $user = User::factory()->create();
         $company = Company::factory()->create(['user_id' => $user->id]);
         $client = Client::factory()->create(['company_id' => $company->id]);
-        
+
         $invoice = Invoice::factory()->create([
             'company_id' => $company->id,
             'client_id' => $client->id,
             'pdf_url' => 'https://example.com/invoice.pdf',
         ]);
-        
+
         // Force a valid hash
-        $hash = hash('sha256', $invoice->updated_at->timestamp . $invoice->id);
+        $hash = hash('sha256', $invoice->updated_at->timestamp.$invoice->id);
         $invoice->update(['pdf_hash' => $hash]);
 
         $response = $this->actingAs($user)->get(route('invoices.download', $invoice));

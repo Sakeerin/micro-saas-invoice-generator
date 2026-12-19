@@ -18,14 +18,14 @@ class TaxResult
     public function toArray(): array
     {
         return [
-            'subtotal'                => $this->subtotal,
-            'discount_amount'         => $this->discountAmount,
+            'subtotal' => $this->subtotal,
+            'discount_amount' => $this->discountAmount,
             'subtotal_after_discount' => $this->subtotalAfterDiscount,
-            'vat_rate'                => $this->vatRate,
-            'vat_amount'              => $this->vatAmount,
-            'wht_rate'                => $this->whtRate,
-            'wht_amount'              => $this->whtAmount,
-            'total'                   => $this->total,
+            'vat_rate' => $this->vatRate,
+            'vat_amount' => $this->vatAmount,
+            'wht_rate' => $this->whtRate,
+            'wht_amount' => $this->whtAmount,
+            'total' => $this->total,
         ];
     }
 }

@@ -6,8 +6,10 @@ use App\Mail\InvoiceMail;
 use App\Models\Client;
 use App\Models\Invoice;
 use App\Models\Product;
+use App\Services\InvoicePdfService;
 use App\Services\TaxCalculationInput;
 use App\Services\TaxEngineService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +24,7 @@ class InvoiceController extends Controller
      * Return the next available invoice number for the authenticated company.
      * Used by Create.vue to refresh the number if it may have been taken concurrently.
      */
-    public function nextNumber(): \Illuminate\Http\JsonResponse
+    public function nextNumber(): JsonResponse
     {
         $company = auth()->user()->companies()->first();
         $year = now()->year;
@@ -41,25 +43,25 @@ class InvoiceController extends Controller
         $company = $user->companies()->first();
 
         $filters = $request->only(['status', 'client_id', 'search']);
-        $page    = $request->input('page', 1);
+        $page = $request->input('page', 1);
 
-        $cacheKey = "invoice_list.{$company->id}." . md5(json_encode(array_merge($filters, ['page' => $page])));
+        $cacheKey = "invoice_list.{$company->id}.".md5(json_encode(array_merge($filters, ['page' => $page])));
 
         [$invoices, $clients] = Cache::tags(["company_invoices.{$company->id}"])
             ->remember($cacheKey, 60, function () use ($company, $filters) {
                 $query = Invoice::where('company_id', $company->id)->with('client');
 
-                if (!empty($filters['status'])) {
+                if (! empty($filters['status'])) {
                     $query->where('status', $filters['status']);
                 }
-                if (!empty($filters['client_id'])) {
+                if (! empty($filters['client_id'])) {
                     $query->where('client_id', $filters['client_id']);
                 }
-                if (!empty($filters['search'])) {
+                if (! empty($filters['search'])) {
                     $query->where(function ($q) use ($filters) {
-                        $q->where('invoice_number', 'like', '%' . $filters['search'] . '%')
-                          ->orWhere('client_name', 'like', '%' . $filters['search'] . '%')
-                          ->orWhere('client_name_en', 'like', '%' . $filters['search'] . '%');
+                        $q->where('invoice_number', 'like', '%'.$filters['search'].'%')
+                            ->orWhere('client_name', 'like', '%'.$filters['search'].'%')
+                            ->orWhere('client_name_en', 'like', '%'.$filters['search'].'%');
                     });
                 }
 
@@ -71,8 +73,8 @@ class InvoiceController extends Controller
 
         return Inertia::render('Invoices/Index', [
             'invoices' => $invoices,
-            'filters'  => $filters,
-            'clients'  => $clients,
+            'filters' => $filters,
+            'clients' => $clients,
         ]);
     }
 
@@ -244,12 +246,12 @@ class InvoiceController extends Controller
             $newInvoice->invoice_number = $newInvoiceNumber;
             $newInvoice->status = 'draft';
             $newInvoice->issue_date = now();
-            
+
             if ($invoice->due_date) {
                 $days = $invoice->issue_date->diffInDays($invoice->due_date);
                 $newInvoice->due_date = now()->addDays($days);
             }
-            
+
             $newInvoice->pdf_url = null;
             $newInvoice->pdf_hash = null;
             $newInvoice->share_token = null;
@@ -259,7 +261,7 @@ class InvoiceController extends Controller
             $newInvoice->email_sent_at = null;
             $newInvoice->email_opened_at = null;
             $newInvoice->paid_at = null;
-            
+
             $newInvoice->save();
 
             $newInvoice->activities()->create([
@@ -284,7 +286,7 @@ class InvoiceController extends Controller
     /**
      * Display the specified resource for public view via token.
      */
-    public function showPublic(string $token, \App\Services\InvoicePdfService $pdfService)
+    public function showPublic(string $token, InvoicePdfService $pdfService)
     {
         $invoice = Invoice::where('share_token', $token)
             ->with(['company', 'items'])
@@ -296,7 +298,7 @@ class InvoiceController extends Controller
             'last_viewed_at' => $now,
         ];
 
-        if (!$invoice->first_viewed_at) {
+        if (! $invoice->first_viewed_at) {
             $updateData['first_viewed_at'] = $now;
         }
 
@@ -311,11 +313,11 @@ class InvoiceController extends Controller
             'meta' => [
                 'ip' => request()->ip(),
                 'user_agent' => request()->userAgent(),
-                'is_first_view' => !$invoice->first_viewed_at,
+                'is_first_view' => ! $invoice->first_viewed_at,
             ],
         ]);
 
-        return view("pdf.public_view", [
+        return view('pdf.public_view', [
             'invoice' => $invoice,
         ]);
     }
@@ -332,7 +334,7 @@ class InvoiceController extends Controller
             abort(403);
         }
 
-        $isFirstSent = !$invoice->share_token;
+        $isFirstSent = ! $invoice->share_token;
 
         if ($isFirstSent) {
             $invoice->update([
@@ -364,11 +366,11 @@ class InvoiceController extends Controller
 
         $email = $request->email ?? $invoice->client?->contact_email;
 
-        if (!$email) {
+        if (! $email) {
             return back()->with('error', 'Client email not found.');
         }
 
-        if (!$invoice->share_token) {
+        if (! $invoice->share_token) {
             $invoice->update([
                 'share_token' => Str::random(64),
             ]);

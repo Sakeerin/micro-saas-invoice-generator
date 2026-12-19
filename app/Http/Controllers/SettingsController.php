@@ -18,6 +18,7 @@ class SettingsController extends Controller
     public function company(): Response
     {
         $company = auth()->user()->companies()->first();
+
         return Inertia::render('Settings/Company', ['company' => $company]);
     }
 
@@ -26,18 +27,18 @@ class SettingsController extends Controller
         $company = auth()->user()->companies()->first();
 
         $validated = $request->validate([
-            'name'              => 'required|string|max:255',
-            'name_en'           => 'nullable|string|max:255',
-            'address'           => 'nullable|string',
-            'address_en'        => 'nullable|string',
-            'tax_id'            => 'nullable|string|size:13',
-            'phone'             => 'nullable|string|max:50',
-            'email'             => 'nullable|email|max:255',
-            'brand_color'       => 'nullable|string|size:7',
-            'bank_name'         => 'nullable|string|max:100',
-            'bank_account'      => 'nullable|string|max:50',
+            'name' => 'required|string|max:255',
+            'name_en' => 'nullable|string|max:255',
+            'address' => 'nullable|string',
+            'address_en' => 'nullable|string',
+            'tax_id' => 'nullable|string|size:13',
+            'phone' => 'nullable|string|max:50',
+            'email' => 'nullable|email|max:255',
+            'brand_color' => 'nullable|string|size:7',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_account' => 'nullable|string|max:50',
             'bank_account_name' => 'nullable|string|max:255',
-            'logo'              => 'nullable|image|max:2048',
+            'logo' => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('logo')) {
@@ -57,6 +58,7 @@ class SettingsController extends Controller
     public function invoice(): Response
     {
         $company = auth()->user()->companies()->first();
+
         return Inertia::render('Settings/Invoice', [
             'company' => $company->only([
                 'id', 'invoice_prefix', 'invoice_next_number',
@@ -70,10 +72,10 @@ class SettingsController extends Controller
         $company = auth()->user()->companies()->first();
 
         $validated = $request->validate([
-            'invoice_prefix'      => 'required|string|max:10|alpha_dash',
+            'invoice_prefix' => 'required|string|max:10|alpha_dash',
             'invoice_next_number' => 'required|integer|min:1',
-            'default_vat_rate'    => 'required|numeric|in:0,7',
-            'default_currency'    => 'required|string|in:THB,USD,EUR,SGD',
+            'default_vat_rate' => 'required|numeric|in:0,7',
+            'default_currency' => 'required|string|in:THB,USD,EUR,SGD',
         ]);
 
         $company->update($validated);
@@ -95,8 +97,8 @@ class SettingsController extends Controller
         $user = auth()->user();
 
         $validated = $request->validate([
-            'name'  => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,'.$user->id,
         ]);
 
         $user->update($validated);
@@ -108,7 +110,7 @@ class SettingsController extends Controller
     {
         $request->validate([
             'current_password' => 'required|current_password',
-            'password'         => 'required|min:8|confirmed',
+            'password' => 'required|min:8|confirmed',
         ]);
 
         auth()->user()->update(['password' => Hash::make($request->password)]);
@@ -136,7 +138,7 @@ class SettingsController extends Controller
 
     public function exportData(): StreamedResponse
     {
-        $user    = auth()->user();
+        $user = auth()->user();
         $company = $user->companies()->first();
 
         $data = [
@@ -158,7 +160,7 @@ class SettingsController extends Controller
                 : [],
         ];
 
-        $filename = 'my-data-' . now()->format('Y-m-d') . '.json';
+        $filename = 'my-data-'.now()->format('Y-m-d').'.json';
 
         return response()->streamDownload(function () use ($data) {
             echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

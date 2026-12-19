@@ -13,14 +13,14 @@ class TaxEngineServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new TaxEngineService();
+        $this->service = new TaxEngineService;
     }
 
     public function test_vat_only_calculation()
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0]
+                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0],
             ],
             vatRate: 7.0,
             whtRate: 0
@@ -38,7 +38,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0]
+                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0],
             ],
             vatRate: 0,
             whtRate: 3.0
@@ -56,7 +56,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 2, 'unit_price' => 500, 'discount_percent' => 0]
+                ['quantity' => 2, 'unit_price' => 500, 'discount_percent' => 0],
             ],
             vatRate: 7.0,
             whtRate: 3.0
@@ -74,7 +74,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0]
+                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0],
             ],
             discountType: 'percent',
             discountValue: 10,
@@ -96,7 +96,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0]
+                ['quantity' => 1, 'unit_price' => 1000, 'discount_percent' => 0],
             ],
             discountType: 'amount',
             discountValue: 200,
@@ -118,7 +118,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 0, 'unit_price' => 1000, 'discount_percent' => 0]
+                ['quantity' => 0, 'unit_price' => 1000, 'discount_percent' => 0],
             ],
             vatRate: 7.0,
             whtRate: 3.0
@@ -136,7 +136,7 @@ class TaxEngineServiceTest extends TestCase
             items: [
                 ['quantity' => 1, 'unit_price' => 33.33, 'discount_percent' => 0],
                 ['quantity' => 1, 'unit_price' => 33.33, 'discount_percent' => 0],
-                ['quantity' => 1, 'unit_price' => 33.33, 'discount_percent' => 0]
+                ['quantity' => 1, 'unit_price' => 33.33, 'discount_percent' => 0],
             ],
             vatRate: 7.0,
             whtRate: 0
@@ -153,7 +153,7 @@ class TaxEngineServiceTest extends TestCase
     {
         $input = new TaxCalculationInput(
             items: [
-                ['quantity' => 2, 'unit_price' => 500, 'discount_percent' => 10] // 1000 - 100 = 900
+                ['quantity' => 2, 'unit_price' => 500, 'discount_percent' => 10], // 1000 - 100 = 900
             ],
             vatRate: 7.0,
             whtRate: 0

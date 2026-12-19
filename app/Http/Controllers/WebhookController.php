@@ -11,10 +11,10 @@ class WebhookController extends Controller
 {
     public function omise(Request $request, OmiseService $omise)
     {
-        $payload   = $request->getContent();
+        $payload = $request->getContent();
         $signature = $request->header('Omise-Signature', '');
 
-        if (!$omise->verifyWebhookSignature($payload, $signature)) {
+        if (! $omise->verifyWebhookSignature($payload, $signature)) {
             return response()->json(['error' => 'Invalid signature'], 401);
         }
 
@@ -24,7 +24,7 @@ class WebhookController extends Controller
         Log::info('Omise webhook', ['key' => $eventKey]);
 
         match ($eventKey) {
-            'customer.subscription.renewed'  => $this->handleRenewed($event),
+            'customer.subscription.renewed' => $this->handleRenewed($event),
             'customer.subscription.expiring' => $this->handleExpiring($event),
             default => null,
         };
@@ -37,18 +37,18 @@ class WebhookController extends Controller
         $data = $event['data'] ?? [];
         $omiseCustomerId = $data['customer'] ?? null;
 
-        if (!$omiseCustomerId) {
+        if (! $omiseCustomerId) {
             return;
         }
 
         $subscription = Subscription::where('omise_customer_id', $omiseCustomerId)->first();
-        if (!$subscription) {
+        if (! $subscription) {
             return;
         }
 
         $subscription->update([
-            'current_period_end'        => now()->addMonth(),
-            'invoice_count_this_month'  => 0,
+            'current_period_end' => now()->addMonth(),
+            'invoice_count_this_month' => 0,
         ]);
     }
 
@@ -57,7 +57,7 @@ class WebhookController extends Controller
         $data = $event['data'] ?? [];
         $omiseCustomerId = $data['customer'] ?? null;
 
-        if (!$omiseCustomerId) {
+        if (! $omiseCustomerId) {
             return;
         }
 

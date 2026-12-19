@@ -36,12 +36,12 @@ class CheckOverdueInvoices extends Command
         $count = 0;
         foreach ($overdueInvoices as $invoice) {
             $invoice->update(['status' => 'overdue']);
-            
+
             $invoice->activities()->create([
                 'type' => 'overdue',
                 'meta' => ['auto_checked' => true],
             ]);
-            
+
             $count++;
         }
 

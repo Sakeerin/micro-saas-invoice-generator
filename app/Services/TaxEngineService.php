@@ -21,14 +21,15 @@ class TaxEngineService
             if ($discountPercent > 0) {
                 $lineTotal *= (1 - $discountPercent / 100);
             }
+
             return round($lineTotal, 2);
         });
 
         // 2. คำนวณ discount ระดับ invoice
         $discountAmount = match ($input->discountType) {
             'percent' => round($subtotal * $input->discountValue / 100, 2),
-            'amount'  => min($input->discountValue, $subtotal),
-            default   => 0,
+            'amount' => min($input->discountValue, $subtotal),
+            default => 0,
         };
 
         $subtotalAfterDiscount = $subtotal - $discountAmount;
@@ -48,14 +49,14 @@ class TaxEngineService
         $total = $subtotalAfterDiscount + $vatAmount - $whtAmount;
 
         return new TaxResult(
-            subtotal:               (float) $subtotal,
-            discountAmount:         (float) $discountAmount,
-            subtotalAfterDiscount:  (float) $subtotalAfterDiscount,
-            vatRate:                (float) $input->vatRate,
-            vatAmount:              (float) $vatAmount,
-            whtRate:                (float) $input->whtRate,
-            whtAmount:              (float) $whtAmount,
-            total:                  round((float) $total, 2),
+            subtotal: (float) $subtotal,
+            discountAmount: (float) $discountAmount,
+            subtotalAfterDiscount: (float) $subtotalAfterDiscount,
+            vatRate: (float) $input->vatRate,
+            vatAmount: (float) $vatAmount,
+            whtRate: (float) $input->whtRate,
+            whtAmount: (float) $whtAmount,
+            total: round((float) $total, 2),
         );
     }
 }

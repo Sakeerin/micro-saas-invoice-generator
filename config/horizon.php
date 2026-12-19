@@ -221,12 +221,12 @@ return [
                 'balance' => 'auto',
             ],
             'pdf-worker' => [
-                'connection'  => 'redis',
-                'queue'       => ['pdf'],
-                'balance'     => 'auto',
+                'connection' => 'redis',
+                'queue' => ['pdf'],
+                'balance' => 'auto',
                 'maxProcesses' => 3,
-                'memory'      => 256,
-                'timeout'     => 30,
+                'memory' => 256,
+                'timeout' => 30,
             ],
             'email-worker' => [
                 'connection' => 'redis',

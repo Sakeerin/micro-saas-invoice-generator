@@ -12,7 +12,7 @@ class ClientController extends Controller
     public function index(Request $request)
     {
         $company = Auth::user()->companies()->first();
-        
+
         $clients = $company->clients()
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {

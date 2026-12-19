@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Services\OmiseService;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -15,14 +14,14 @@ class SubscriptionMiddleware
     public function handle(Request $request, Closure $next, string $feature = '')
     {
         $user = $request->user();
-        if (!$user) {
+        if (! $user) {
             return $next($request);
         }
 
         $subscription = $user->subscription;
 
         // Auto-create free subscription if missing (e.g. legacy users)
-        if (!$subscription) {
+        if (! $subscription) {
             $subscription = $user->subscription()->create(['plan' => 'free']);
         }
 

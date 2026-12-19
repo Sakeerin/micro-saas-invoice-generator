@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 class DbtLookupService
 {
     protected $apiKey;
+
     protected $apiUrl;
 
     public function __construct()
@@ -33,22 +34,22 @@ class DbtLookupService
             }
         }
 
-        if (!$this->apiKey) {
+        if (! $this->apiKey) {
             return null;
         }
 
         try {
             $response = Http::timeout(3) // 3 seconds timeout as per plan
                 ->withHeaders([
-                    'Authorization' => 'Bearer ' . $this->apiKey,
+                    'Authorization' => 'Bearer '.$this->apiKey,
                 ])
-                ->get($this->apiUrl . '/lookup/' . $taxId);
+                ->get($this->apiUrl.'/lookup/'.$taxId);
 
             if ($response->successful()) {
                 return $this->formatResponse($response->json());
             }
         } catch (\Exception $e) {
-            Log::error('DBD Lookup failed: ' . $e->getMessage());
+            Log::error('DBD Lookup failed: '.$e->getMessage());
         }
 
         return null;
